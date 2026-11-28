@@ -282,7 +282,7 @@ footer strong{color:#00bfff}
   <section id="siswa" class="student-section">
     <div class="section-title">
       <h2>Nama-Nama Siswa</h2>
-      <p>Klik nama yang bertanda titik biru untuk melihat hobi &amp; karya</p>
+      <p>Klik nama yang bertanda titik biru untuk melihat hobi</p>
     </div>
     <div class="student-stats">
       <div class="stat-box"><div class="count" id="countMale">0</div><div class="label">Laki-Laki</div></div>
@@ -362,7 +362,7 @@ footer strong{color:#00bfff}
   <button class="lb-btn close" id="closeBtn" aria-label="Tutup">Tutup</button>
   <button class="lb-btn nav-photo" id="prevBtn" aria-label="Foto sebelumnya">‹ Kembali</button>
   <div class="counter" id="counter"></div>
-  <img id="lightboxImg" src="" alt="Foto Kenangan">
+  <img id="lightboxImg" src="" alt="Foto Kenangan" referrerpolicy="no-referrer">
   <button class="lb-btn nav-photo" id="nextBtn" aria-label="Foto berikutnya">Lanjut ›</button>
   <button type="button" id="downloadPhoto" class="download-photo">Download Foto</button>
 </div>
@@ -457,14 +457,7 @@ function triggerFirstAudio() {
 /* ====== DATA SISWA ====== */
 const MALE_STUDENTS = [
   { nama: "Alvian" },
-  {
-    nama: "Apis",
-    hobi: "Menggambar",
-    karya: [
-      "https://files.catbox.moe/pymnsy.jpeg",
-      "https://files.catbox.moe/23k8su.jpeg"
-    ]
-  },
+  { nama: "Apis", hobi: "Menggambar" },
   { nama: "Cristo", hobi: "Main Game" },
   { nama: "Dafa septian wibowo" },
   { nama: "Darbi" },
@@ -475,15 +468,7 @@ const MALE_STUDENTS = [
   { nama: "Hafid" },
   { nama: "Ibnu Fajar Siqid" },
   { nama: "Januar Nurjati" },
-  {
-    nama: "Mochamad Rizky R",
-    hobi: "Membuat Portofolio, Website dan juga APK",
-    karya: [
-      "https://files.catbox.moe/bdwblv.png",
-      "https://files.catbox.moe/vhwcj6.png",
-      "https://files.catbox.moe/b0oamh.png"
-    ]
-  },
+  { nama: "Mochamad Rizky R", hobi: "Membuat Portofolio, Website dan juga APK" },
   { nama: "Muhammad Raihan" },
   { nama: "Rayhan Dzaky" },
   { nama: "Rifky Aristio" },
@@ -508,48 +493,13 @@ const FEMALE_STUDENTS = [
   { nama: "Septi" }
 ];
 
+/* ====== FOTO ALBUM YANG VALID (TANPA CATBOX & TANPA DUPLIKAT) ====== */
 const PHOTO_URLS = [
-  "https://files.catbox.moe/mab1xi.jpeg",
-  "https://files.catbox.moe/fwjfo5.jpeg",
-  "https://files.catbox.moe/n0ykdu.jpeg",
-  "https://files.catbox.moe/tc0p7m.jpeg",
-  "https://files.catbox.moe/q4izyn.jpeg",
-  "https://files.catbox.moe/i7c4gw.jpeg",
-  "https://files.catbox.moe/h05low.jpeg",
-  "https://files.catbox.moe/ajue25.jpeg",
-  "https://files.catbox.moe/oxyba5.jpeg",
-  "https://files.catbox.moe/411mf3.jpeg",
-  "https://files.catbox.moe/wmgrx4.jpeg",
-  "https://files.catbox.moe/cmtd0s.jpeg",
-  "https://files.catbox.moe/opd4rk.jpeg",
-  "https://files.catbox.moe/9sca7f.jpeg",
-  "https://files.catbox.moe/yj5vjk.jpeg",
-  "https://files.catbox.moe/0msmwq.jpeg",
-  "https://files.catbox.moe/3bdus1.jpeg",
-  "https://files.catbox.moe/csjopm.jpeg",
-  "https://files.catbox.moe/9y846g.jpeg",
-  "https://files.catbox.moe/kn7nu6.jpeg",
-  "https://files.catbox.moe/qvonb1.jpeg",
-  "https://files.catbox.moe/6mysjf.jpeg",
-  "https://files.catbox.moe/qy0xos.jpeg",
-  "https://files.catbox.moe/ofql5l.jpg",
-  "https://files.catbox.moe/k8kw9d.jpg",
-  "https://files.catbox.moe/78p5zw.jpg",
-  "https://files.catbox.moe/4d4p41.jpg",
-  "https://files.catbox.moe/9vox0m.jpg",
-  "https://files.catbox.moe/vlskta.jpg",
-  "https://files.catbox.moe/9lzmai.jpg",
-  "https://files.catbox.moe/texvt0.jpg",
-  "https://files.catbox.moe/o6btcy.jpeg",
-  "https://files.catbox.moe/koq0xq.jpeg",
-  "https://files.catbox.moe/1x5oqx.jpeg",
-  "https://files.catbox.moe/p9pb7y.jpeg",
-  "https://files.catbox.moe/maxhg1.jpeg",
-  "https://files.catbox.moe/w4tbwg.jpeg",
   "https://i.ibb.co.com/RkGY9V8j/Whats-App-Image-2026-11-18-at-06-20-45-1.jpg",
   "https://i.ibb.co.com/VYpCtP6y/Whats-App-Image-2026-11-18-at-06-20-45.jpg",
   "https://i.ibb.co.com/7xkZzFYZ/Whats-App-Image-2026-11-18-at-06-21-02.jpg",
   "https://i.ibb.co.com/Q7tsRbb0/Whats-App-Image-2026-11-25-at-09-24-50.jpg",
+  "https://i.ibb.co.com/xtSP1Kmr/Whats-App-Image-2026-11-25-at-09-24-50-1.jpg",
   "https://i.ibb.co.com/bj0WnTKk/Whats-App-Image-2026-11-25-at-09-24-51.jpg",
   "https://i.ibb.co.com/4wF931d5/Whats-App-Image-2026-11-25-at-09-24-52.jpg",
   "https://i.ibb.co.com/KpJS2ZTs/Whats-App-Image-2026-11-25-at-09-24-53.jpg",
@@ -573,11 +523,6 @@ const PHOTO_URLS = [
   "https://i.ibb.co.com/s9cCVNJP/Whats-App-Image-2026-11-25-at-09-25-27.jpg",
   "https://i.ibb.co.com/RpT4QqWH/Whats-App-Image-2026-11-25-at-09-25-28.jpg",
   "https://i.ibb.co.com/HTYQrw5x/Whats-App-Image-2026-11-25-at-09-26-07.jpg",
-  "https://i.ibb.co.com/xtSP1Kmr/Whats-App-Image-2026-11-25-at-09-24-50-1.jpg",
-  "https://i.ibb.co.com/DPhvKgRg/Whats-App-Image-2026-11-25-at-09-25-26.jpg",
-  "https://i.ibb.co.com/zTCqK9Vt/Whats-App-Image-2026-11-25-at-09-25-27.jpg",
-  "https://i.ibb.co.com/zTwLBqKp/Whats-App-Image-2026-11-25-at-09-25-28.jpg",
-  "https://i.ibb.co.com/x8cjw7np/Whats-App-Image-2026-11-25-at-09-26-07.jpg",
   "https://i.ibb.co.com/v4zN3YPs/Whats-App-Image-2026-11-25-at-09-26-11-1.jpg",
   "https://i.ibb.co.com/tpTyrqS0/Whats-App-Image-2026-11-25-at-09-26-11.jpg",
   "https://i.ibb.co.com/pv0b42sB/Whats-App-Image-2026-11-25-at-09-26-12.jpg",
@@ -607,7 +552,7 @@ function openHobby(student, gender) {
     worksGrid.classList.toggle("has-three", student.karya.length === 3);
     worksGrid.innerHTML = student.karya.map((url, idx) =>
       `<button type="button" class="hobby-work-item" data-widx="${idx}" aria-label="Lihat karya ${esc(student.nama)} ke-${idx + 1}">
-        <img src="${esc(url)}" alt="Karya ${esc(student.nama)} ${idx + 1}" loading="lazy">
+        <img src="${esc(url)}" alt="Karya ${esc(student.nama)} ${idx + 1}" loading="lazy" referrerpolicy="no-referrer">
       </button>`
     ).join("");
 
@@ -682,7 +627,7 @@ $("search").addEventListener("input",e=>{
 const photos=[];
 function renderAlbum(){
   $("albumGrid").innerHTML = PHOTO_URLS.map((url, i) =>
-    `<button class="photo" data-i="${i}" aria-label="Buka foto ${i+1}"><img src="${url}" alt="Foto Kenangan ${i+1}" loading="lazy"></button>`
+    `<button class="photo" data-i="${i}" aria-label="Buka foto ${i+1}"><img src="${url}" alt="Foto Kenangan ${i+1}" loading="lazy" referrerpolicy="no-referrer"></button>`
   ).join("");
 
   const updatePhotoCount = () => {

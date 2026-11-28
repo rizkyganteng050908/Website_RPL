@@ -113,8 +113,13 @@ section{padding:68px 6%}
 /* ALBUM */
 .album{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .photo{position:relative;overflow:hidden;aspect-ratio:1/1;border:1px solid #1c4866;border-radius:12px;background:#0b1725;cursor:pointer;padding:0}
+.photo.collapsed-hide{display:none}
 .photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
 .photo:hover img{transform:scale(1.07)}
+.album-actions{margin-top:26px;text-align:center}
+.toggle-album-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:10px;border:1px solid #168cff;background:#0d2238;color:#58c9ff;font-size:14px;font-weight:bold;cursor:pointer;transition:.2s}
+.toggle-album-btn:hover{background:linear-gradient(90deg,#008cff,#743cff);color:#fff;border-color:transparent;transform:translateY(-2px)}
+.toggle-album-btn:active{transform:scale(.98)}
 
 /* LIGHTBOX */
 .lightbox{display:none;position:fixed;z-index:9999;inset:0;padding:64px 16px 84px;background:#000000f2;align-items:center;justify-content:center;user-select:none}
@@ -185,7 +190,7 @@ footer strong{color:#00bfff}
   .count{font-size:20px}
   .student{font-size:13.5px;padding:9px 13px}
   .album{grid-template-columns:repeat(2,1fr);gap:9px}
-  /* Kontrol Lightbox sejajar di bawah agar mudah dijangkau ibu jari di HP */
+  .toggle-album-btn{width:100%;max-width:320px}
   .lightbox{padding:60px 10px 132px}
   .lightbox img{max-width:95vw;max-height:66vh}
   .nav-photo{top:auto;bottom:calc(74px + env(safe-area-inset-bottom));transform:none;height:38px;padding:0 14px;font-size:13px}
@@ -310,6 +315,9 @@ footer strong{color:#00bfff}
       <p>Klik foto untuk memperbesar. Geser atau gunakan tombol untuk foto berikutnya.</p>
     </div>
     <div class="album" id="albumGrid"></div>
+    <div class="album-actions" id="albumActions" style="display:none">
+      <button type="button" class="toggle-album-btn" id="toggleAlbumBtn" aria-expanded="false">Tampilkan Semua Foto</button>
+    </div>
   </section>
 
   <section id="pesan" class="student-section">
@@ -645,40 +653,72 @@ $("search").addEventListener("input",e=>{
   $("noResult").style.display = shown ? "none" : "block";
 });
 
-/* ====== ALBUM ====== */
-const photos=[];
+/* ====== ALBUM & TOMBOL TAMPILKAN SEMUA / LIHAT LEBIH SEDIKIT ====== */
+const photos = [];
+const INITIAL_PHOTO_LIMIT = 10;
+let albumExpanded = false;
+
+function syncAlbumView() {
+  const validButtons = [...document.querySelectorAll(".photo")].filter(b => !b.dataset.broken);
+  $("hPhotos").textContent = validButtons.length;
+
+  validButtons.forEach((b, idx) => {
+    const shouldHide = !albumExpanded && idx >= INITIAL_PHOTO_LIMIT;
+    b.classList.toggle("collapsed-hide", shouldHide);
+  });
+
+  const actions = $("albumActions");
+  const toggleBtn = $("toggleAlbumBtn");
+  if (validButtons.length > INITIAL_PHOTO_LIMIT) {
+    actions.style.display = "block";
+    toggleBtn.setAttribute("aria-expanded", String(albumExpanded));
+    if (albumExpanded) {
+      toggleBtn.textContent = "Lihat Lebih Sedikit ↑";
+    } else {
+      const hiddenCount = validButtons.length - INITIAL_PHOTO_LIMIT;
+      toggleBtn.textContent = `Tampilkan Semua Foto (+${hiddenCount} Foto)`;
+    }
+  } else {
+    actions.style.display = "none";
+  }
+}
+
+$("toggleAlbumBtn").addEventListener("click", () => {
+  albumExpanded = !albumExpanded;
+  syncAlbumView();
+  if (!albumExpanded) {
+    $("album").scrollIntoView({ behavior: "smooth" });
+  }
+});
+
 function renderAlbum(){
   $("albumGrid").innerHTML = PHOTO_URLS.map((url, i) =>
     `<button class="photo" data-i="${i}" aria-label="Buka foto ${i+1}"><img src="${url}" alt="Foto Kenangan ${i+1}" loading="lazy" referrerpolicy="no-referrer"></button>`
   ).join("");
 
-  const updatePhotoCount = () => {
-    const validCount = photos.filter(p => p.parentElement.style.display !== "none").length;
-    $("hPhotos").textContent = validCount;
-  };
-
   document.querySelectorAll(".photo").forEach(b=>{
     const img=b.querySelector("img");
     photos.push(img);
     img.addEventListener("error",()=>{
+      b.dataset.broken="1";
       b.style.display="none";
-      updatePhotoCount();
+      syncAlbumView();
     });
     b.addEventListener("click",()=>openPhoto(+b.dataset.i));
   });
 
-  updatePhotoCount();
+  syncAlbumView();
 }
 
 /* ====== LIGHTBOX & DIRECT BLOB DOWNLOAD ====== */
 let cur=0, currentPhotoUrl="", currentFileName="";
 
 function getGalleryList(){
-  return photos.filter(p=>p.parentElement.style.display!=="none").map(p=>({src:p.src,alt:p.alt}));
+  return photos.filter(p=>!p.parentElement.dataset.broken).map(p=>({src:p.src,alt:p.alt}));
 }
 
 function openPhoto(i){
-  const visibleImgs=photos.filter(p=>p.parentElement.style.display!=="none");
+  const visibleImgs=photos.filter(p=>!p.parentElement.dataset.broken);
   cur=visibleImgs.indexOf(photos[i]);
   showPhoto();
   $("lightbox").style.display="flex";

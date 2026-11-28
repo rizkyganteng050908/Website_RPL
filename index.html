@@ -96,7 +96,7 @@ section{padding:65px 6%}
 .student.hide{display:none}
 #noResult{display:none;text-align:center;margin-top:25px;color:#91a8bd;font-size:15px}
 
-/* MODAL HOBI & KARYA SISWA */
+/* MODAL HOBI SISWA */
 .hobby-modal{display:none;position:fixed;z-index:9998;inset:0;padding:18px;background:#000000d9;backdrop-filter:blur(4px);align-items:center;justify-content:center;overflow-y:auto}
 .hobby-card{width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:26px 20px;background:linear-gradient(145deg,#0d2238,#071522);border:1px solid #168cff;border-radius:18px;box-shadow:0 12px 35px #000000b3;text-align:center;position:relative;animation:popIn .2s ease-out}
 @keyframes popIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
@@ -105,14 +105,6 @@ section{padding:65px 6%}
 .hobby-box{padding:15px;border-radius:12px;background:#07111f;border:1px solid #1b4667;margin-bottom:18px}
 .hobby-box span{display:block;font-size:12px;color:#8aa4ba;margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px}
 .hobby-box p{font-size:16px;color:#51c8ff;font-weight:bold;line-height:1.5}
-.hobby-works{display:none;margin-bottom:18px;text-align:left}
-.hobby-works-title{font-size:12px;color:#8aa4ba;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;text-align:center}
-.hobby-works-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.hobby-works-grid.has-three .hobby-work-item:last-child{grid-column:span 2;aspect-ratio:16/9}
-.hobby-work-item{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;border:1px solid #1c4866;background:#07111f;padding:0;cursor:pointer}
-.hobby-work-item img{width:100%;height:100%;object-fit:cover;display:block;transition:.25s}
-.hobby-work-item:hover img{transform:scale(1.06)}
-.hobby-work-hint{display:block;text-align:center;font-size:11px;color:#8aa4ba;margin-top:8px}
 .hobby-close{width:100%;padding:12px;border:none;border-radius:9px;background:linear-gradient(90deg,#008cff,#743cff);color:#fff;font-size:14px;font-weight:bold;cursor:pointer}
 
 /* ALBUM */
@@ -332,7 +324,7 @@ footer strong{color:#00bfff}
   <button id="toTop" aria-label="Kembali ke atas">Atas ↑</button>
 </div>
 
-<!-- MODAL HOBI & KARYA SISWA -->
+<!-- MODAL HOBI SISWA -->
 <div class="hobby-modal" id="hobbyModal" role="dialog" aria-modal="true" aria-labelledby="hobbyStudentName">
   <div class="hobby-card">
     <div class="hobby-badge" id="hobbyGender">Siswa RPL 3</div>
@@ -340,11 +332,6 @@ footer strong{color:#00bfff}
     <div class="hobby-box">
       <span>Hobi</span>
       <p id="hobbyText">Hobi siswa</p>
-    </div>
-    <div class="hobby-works" id="hobbyWorksBox">
-      <div class="hobby-works-title">Hasil Karya</div>
-      <div class="hobby-works-grid" id="hobbyWorksGrid"></div>
-      <span class="hobby-work-hint">Klik foto karya untuk memperbesar</span>
     </div>
     <button type="button" class="hobby-close" id="closeHobbyBtn">Tutup</button>
   </div>
@@ -493,41 +480,91 @@ const FEMALE_STUDENTS = [
   { nama: "Septi" }
 ];
 
-/* ====== FOTO ALBUM YANG VALID (TANPA CATBOX & TANPA DUPLIKAT) ====== */
+/* ====== FOTO ALBUM (82 FOTO UNIK) ====== */
 const PHOTO_URLS = [
-  "https://i.ibb.co.com/RkGY9V8j/Whats-App-Image-2026-11-18-at-06-20-45-1.jpg",
-  "https://i.ibb.co.com/VYpCtP6y/Whats-App-Image-2026-11-18-at-06-20-45.jpg",
-  "https://i.ibb.co.com/7xkZzFYZ/Whats-App-Image-2026-11-18-at-06-21-02.jpg",
-  "https://i.ibb.co.com/Q7tsRbb0/Whats-App-Image-2026-11-25-at-09-24-50.jpg",
-  "https://i.ibb.co.com/xtSP1Kmr/Whats-App-Image-2026-11-25-at-09-24-50-1.jpg",
-  "https://i.ibb.co.com/bj0WnTKk/Whats-App-Image-2026-11-25-at-09-24-51.jpg",
-  "https://i.ibb.co.com/4wF931d5/Whats-App-Image-2026-11-25-at-09-24-52.jpg",
-  "https://i.ibb.co.com/KpJS2ZTs/Whats-App-Image-2026-11-25-at-09-24-53.jpg",
-  "https://i.ibb.co.com/k6kkzXzb/Whats-App-Image-2026-11-25-at-09-24-54.jpg",
-  "https://i.ibb.co.com/4w40HH6V/Whats-App-Image-2026-11-25-at-09-24-57.jpg",
-  "https://i.ibb.co.com/PsRxnXrP/Whats-App-Image-2026-11-25-at-09-25-06.jpg",
-  "https://i.ibb.co.com/qLQN7KMP/Whats-App-Image-2026-11-25-at-09-25-12-1.jpg",
-  "https://i.ibb.co.com/cXrzQ7X1/Whats-App-Image-2026-11-25-at-09-25-12.jpg",
-  "https://i.ibb.co.com/JFH5nQXh/Whats-App-Image-2026-11-25-at-09-25-13.jpg",
-  "https://i.ibb.co.com/qMtGDyd6/Whats-App-Image-2026-11-25-at-09-25-14.jpg",
-  "https://i.ibb.co.com/TB8F8ZLm/Whats-App-Image-2026-11-25-at-09-25-15.jpg",
-  "https://i.ibb.co.com/Nn78Lb65/Whats-App-Image-2026-11-25-at-09-25-17-1.jpg",
-  "https://i.ibb.co.com/Vp9VC02B/Whats-App-Image-2026-11-25-at-09-25-17.jpg",
-  "https://i.ibb.co.com/Z6fzKcNH/Whats-App-Image-2026-11-25-at-09-25-18.jpg",
-  "https://i.ibb.co.com/N2QfztHz/Whats-App-Image-2026-11-25-at-09-25-20.jpg",
-  "https://i.ibb.co.com/BVV3p2zJ/Whats-App-Image-2026-11-25-at-09-25-23-1.jpg",
-  "https://i.ibb.co.com/yCRzFDv/Whats-App-Image-2026-11-25-at-09-25-23.jpg",
-  "https://i.ibb.co.com/5WyxLYnb/Whats-App-Image-2026-11-25-at-09-25-24.jpg",
-  "https://i.ibb.co.com/KxxZGs24/Whats-App-Image-2026-11-25-at-09-25-25.jpg",
-  "https://i.ibb.co.com/Q7hQBwCk/Whats-App-Image-2026-11-25-at-09-25-26.jpg",
-  "https://i.ibb.co.com/s9cCVNJP/Whats-App-Image-2026-11-25-at-09-25-27.jpg",
-  "https://i.ibb.co.com/RpT4QqWH/Whats-App-Image-2026-11-25-at-09-25-28.jpg",
-  "https://i.ibb.co.com/HTYQrw5x/Whats-App-Image-2026-11-25-at-09-26-07.jpg",
-  "https://i.ibb.co.com/v4zN3YPs/Whats-App-Image-2026-11-25-at-09-26-11-1.jpg",
-  "https://i.ibb.co.com/tpTyrqS0/Whats-App-Image-2026-11-25-at-09-26-11.jpg",
-  "https://i.ibb.co.com/pv0b42sB/Whats-App-Image-2026-11-25-at-09-26-12.jpg",
-  "https://i.ibb.co.com/sd8JGR34/Whats-App-Image-2026-11-25-at-09-26-13.jpg"
+  "https://files.catbox.moe/en07dh.jpeg",
+  "https://files.catbox.moe/wljct1.jpg",
+  "https://files.catbox.moe/ol0of3.jpeg",
+  "https://files.catbox.moe/ue1ioh.jpg",
+  "https://files.catbox.moe/yj5vjk.jpeg",
+  "https://files.catbox.moe/gkv2ue.jpg",
+  "https://files.catbox.moe/61rk83.jpeg",
+  "https://files.catbox.moe/fijv20.jpeg",
+  "https://files.catbox.moe/f3inrk.jpg",
+  "https://files.catbox.moe/0msmwq.jpeg",
+  "https://files.catbox.moe/hbue4a.jpg",
+  "https://files.catbox.moe/gk35dd.jpeg",
+  "https://files.catbox.moe/ktokdq.jpg",
+  "https://files.catbox.moe/lc7mb0.jpeg",
+  "https://files.catbox.moe/pnzh7v.jpg",
+  "https://files.catbox.moe/4ckto2.jpeg",
+  "https://files.catbox.moe/o0fkoz.jpg",
+  "https://files.catbox.moe/883ven.jpeg",
+  "https://files.catbox.moe/56q8f6.jpg",
+  "https://files.catbox.moe/kn7nu6.jpeg",
+  "https://files.catbox.moe/qvonb1.jpeg",
+  "https://files.catbox.moe/b43uky.jpg",
+  "https://files.catbox.moe/bkdd34.jpg",
+  "https://files.catbox.moe/ac2imz.jpg",
+  "https://files.catbox.moe/6mysjf.jpeg",
+  "https://files.catbox.moe/niwc7p.jpg",
+  "https://files.catbox.moe/qy0xos.jpeg",
+  "https://files.catbox.moe/eov9ly.jpg",
+  "https://files.catbox.moe/mab1xi.jpeg",
+  "https://files.catbox.moe/vbrf8z.jpg",
+  "https://files.catbox.moe/fwjfo5.jpeg",
+  "https://files.catbox.moe/sanlyb.jpg",
+  "https://files.catbox.moe/0du3jn.jpeg",
+  "https://files.catbox.moe/ofql5l.jpg",
+  "https://files.catbox.moe/vas211.jpeg",
+  "https://files.catbox.moe/hs7gkr.jpeg",
+  "https://files.catbox.moe/8djz44.jpeg",
+  "https://files.catbox.moe/2mb7bs.jpeg",
+  "https://i.ibb.co.com/mCd1SWHW/Whats-App-Image-2026-11-16-at-08-21-34.jpg",
+  "https://i.ibb.co.com/GfwLJZ5x/Whats-App-Image-2026-11-18-at-06-20-45-1.jpg",
+  "https://i.ibb.co.com/6RNbjG6V/Whats-App-Image-2026-11-18-at-06-20-45.jpg",
+  "https://i.ibb.co.com/h1BX0MxN/Whats-App-Image-2026-11-18-at-06-21-02.jpg",
+  "https://i.ibb.co.com/GvNc5bs6/Whats-App-Image-2026-11-25-at-09-24-50-1.jpg",
+  "https://i.ibb.co.com/rGVCNh75/Whats-App-Image-2026-11-25-at-09-24-50.jpg",
+  "https://i.ibb.co.com/SH1yjLs/Whats-App-Image-2026-11-25-at-09-24-51.jpg",
+  "https://i.ibb.co.com/NdmFxLWd/Whats-App-Image-2026-11-25-at-09-24-52.jpg",
+  "https://i.ibb.co.com/zHbYt9vW/Whats-App-Image-2026-11-25-at-09-24-53.jpg",
+  "https://i.ibb.co.com/G31XVn2s/Whats-App-Image-2026-11-25-at-09-24-54.jpg",
+  "https://i.ibb.co.com/9k80DP44/Whats-App-Image-2026-11-25-at-09-24-57.jpg",
+  "https://i.ibb.co.com/67xkSWhx/Whats-App-Image-2026-11-25-at-09-25-06.jpg",
+  "https://i.ibb.co.com/VYNqdsBG/Whats-App-Image-2026-11-25-at-09-25-12-1.jpg",
+  "https://i.ibb.co.com/xtq1D14n/Whats-App-Image-2026-11-25-at-09-25-12.jpg",
+  "https://i.ibb.co.com/WN6CqF38/Whats-App-Image-2026-11-25-at-09-25-13.jpg",
+  "https://i.ibb.co.com/35YVx7nD/Whats-App-Image-2026-11-25-at-09-25-14.jpg",
+  "https://i.ibb.co.com/HfdNcxzz/Whats-App-Image-2026-11-25-at-09-25-15.jpg",
+  "https://i.ibb.co.com/4Z4hRg59/Whats-App-Image-2026-11-25-at-09-25-17-1.jpg",
+  "https://i.ibb.co.com/ycQvB00S/Whats-App-Image-2026-11-25-at-09-25-17.jpg",
+  "https://i.ibb.co.com/G3MVwHps/Whats-App-Image-2026-11-25-at-09-25-18.jpg",
+  "https://i.ibb.co.com/NgV6Z3yG/Whats-App-Image-2026-11-25-at-09-25-20.jpg",
+  "https://i.ibb.co.com/67WQxQx5/Whats-App-Image-2026-11-25-at-09-25-23-1.jpg",
+  "https://i.ibb.co.com/0jtcHDdh/Whats-App-Image-2026-11-25-at-09-25-23.jpg",
+  "https://i.ibb.co.com/5xkM3VDc/Whats-App-Image-2026-11-25-at-09-25-24.jpg",
+  "https://i.ibb.co.com/LdyWXYym/Whats-App-Image-2026-11-25-at-09-25-25.jpg",
+  "https://i.ibb.co.com/SXk9JKfx/Whats-App-Image-2026-11-25-at-09-25-26.jpg",
+  "https://i.ibb.co.com/vNh7MSQ/Whats-App-Image-2026-11-25-at-09-25-27.jpg",
+  "https://i.ibb.co.com/dsGBnR6f/Whats-App-Image-2026-11-25-at-09-25-28.jpg",
+  "https://i.ibb.co.com/0jcNsJdL/Whats-App-Image-2026-11-25-at-09-26-07.jpg",
+  "https://i.ibb.co.com/C5vG3BBp/Whats-App-Image-2026-11-25-at-09-26-11-1.jpg",
+  "https://i.ibb.co.com/WWfG1TW6/Whats-App-Image-2026-11-25-at-09-26-11.jpg",
+  "https://i.ibb.co.com/KcD2D1rv/Whats-App-Image-2026-11-25-at-09-26-12.jpg",
+  "https://i.ibb.co.com/TMCfV6mT/Whats-App-Image-2026-11-25-at-09-26-13.jpg",
+  "https://i.ibb.co.com/gL2y64f7/WIN-20260803-11-34-48-Pro.jpg",
+  "https://i.ibb.co.com/xcQmpZ5/WIN-20260819-10-36-58-Pro.jpg",
+  "https://i.ibb.co.com/ymMhtTCq/WIN-20260819-10-37-11-Pro.jpg",
+  "https://i.ibb.co.com/hRsLRY9w/WIN-20260819-10-37-41-Pro.jpg",
+  "https://i.ibb.co.com/4nPPH1Xt/WIN-20260819-10-38-22-Pro.jpg",
+  "https://i.ibb.co.com/40ZdyTK/WIN-20260819-10-39-22-Pro.jpg",
+  "https://i.ibb.co.com/234Nf6GH/WIN-20260826-10-36-48-Pro.jpg",
+  "https://i.ibb.co.com/QFRkV0qj/WIN-20260826-10-37-00-Pro.jpg",
+  "https://i.ibb.co.com/pm6N5VM/WIN-20260901-07-17-53-Pro.jpg",
+  "https://i.ibb.co.com/PsbdRzGh/WIN-20260901-07-19-23-Pro.jpg"
 ];
+
 const USER = "RPL3", PASS = "RPL3";
 
 /* 1. URL SHEET LAMA (KHUSUS LOGIN - TIDAK DIUBAH) */
@@ -538,42 +575,12 @@ const PESAN_SHEET_URL = "https://script.google.com/macros/s/AKfycbx5Ldcp1v9nbBRF
 
 const esc = t => String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-/* ====== SISWA & POPUP HOBI + KARYA ====== */
+/* ====== SISWA & POPUP HOBI ====== */
 function openHobby(student, gender) {
   if (!student || !student.hobi) return;
   $("hobbyGender").textContent = gender;
   $("hobbyStudentName").textContent = student.nama;
   $("hobbyText").textContent = student.hobi;
-
-  const worksBox = $("hobbyWorksBox");
-  const worksGrid = $("hobbyWorksGrid");
-
-  if (Array.isArray(student.karya) && student.karya.length > 0) {
-    worksGrid.classList.toggle("has-three", student.karya.length === 3);
-    worksGrid.innerHTML = student.karya.map((url, idx) =>
-      `<button type="button" class="hobby-work-item" data-widx="${idx}" aria-label="Lihat karya ${esc(student.nama)} ke-${idx + 1}">
-        <img src="${esc(url)}" alt="Karya ${esc(student.nama)} ${idx + 1}" loading="lazy" referrerpolicy="no-referrer">
-      </button>`
-    ).join("");
-
-    worksGrid.querySelectorAll(".hobby-work-item").forEach(item => {
-      item.addEventListener("click", () => {
-        const wIdx = +item.dataset.widx;
-        const gallery = student.karya.map((u, i) => ({
-          src: u,
-          alt: `Karya ${student.nama} (${i + 1})`
-        }));
-        openCustomGallery(gallery, wIdx);
-      });
-    });
-
-    worksBox.style.display = "block";
-  } else {
-    worksGrid.classList.remove("has-three");
-    worksGrid.innerHTML = "";
-    worksBox.style.display = "none";
-  }
-
   $("hobbyModal").style.display = "flex";
 }
 
@@ -648,25 +655,16 @@ function renderAlbum(){
   updatePhotoCount();
 }
 
-/* ====== LIGHTBOX & DIRECT BLOB DOWNLOAD (ALBUM + KARYA) ====== */
-let cur=0, currentPhotoUrl="", currentFileName="", activeGallery=null;
+/* ====== LIGHTBOX & DIRECT BLOB DOWNLOAD ====== */
+let cur=0, currentPhotoUrl="", currentFileName="";
 
 function getGalleryList(){
-  if(activeGallery) return activeGallery;
   return photos.filter(p=>p.parentElement.style.display!=="none").map(p=>({src:p.src,alt:p.alt}));
 }
 
 function openPhoto(i){
-  activeGallery=null;
   const visibleImgs=photos.filter(p=>p.parentElement.style.display!=="none");
   cur=visibleImgs.indexOf(photos[i]);
-  showPhoto();
-  $("lightbox").style.display="flex";
-}
-
-function openCustomGallery(items, startIndex=0){
-  activeGallery=items;
-  cur=startIndex;
   showPhoto();
   $("lightbox").style.display="flex";
 }
@@ -718,7 +716,7 @@ async function downloadCurrentPhoto(e){
   }
 }
 
-function closePhoto(){ $("lightbox").style.display="none"; activeGallery=null; }
+function closePhoto(){ $("lightbox").style.display="none"; }
 function step(d){ cur+=d; showPhoto(); }
 $("closeBtn").onclick=closePhoto;
 $("prevBtn").onclick=e=>{e.stopPropagation();step(-1)};
